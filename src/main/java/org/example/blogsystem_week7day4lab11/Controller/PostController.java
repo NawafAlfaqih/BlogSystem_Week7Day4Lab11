@@ -75,12 +75,12 @@ public class PostController {
         return ResponseEntity.status(200).body(postService.getPostsByUsername(username));
     }
 
-    @GetMapping("/get/date/{date}")
-    public ResponseEntity<?> getPostsByDateFromNewest(@PathVariable LocalDateTime date) {
-        if (postService.getPostsByDateFromNewest(date).isEmpty()) {
+    @GetMapping("/get/date/newest")
+    public ResponseEntity<?> getPostsByDateFromNewest() {
+        if (postService.sortPostsByDateFromNewest().isEmpty()) {
             return ResponseEntity.status(404).body(new ApiResponse("No Posts found."));
         }
-        return ResponseEntity.status(200).body(postService.getPostsByDateFromNewest(date));
+        return ResponseEntity.status(200).body(postService.sortPostsByDateFromNewest());
     }
 
 

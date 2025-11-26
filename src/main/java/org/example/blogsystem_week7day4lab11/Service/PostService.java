@@ -66,8 +66,8 @@ public class PostService {
         return postRepository.getPostsByCategoryName(categoryName);
     }
 
-    public List<Post> getPostsByDateFromNewest(LocalDateTime dateTime) {
-        return postRepository.findPostsByPublishDateOrderByPublishDateDesc(dateTime);
+    public List<Post> sortPostsByDateFromNewest() {
+        return postRepository.findAllByOrderByPublishDateDesc();
     }
 
     public List<Post> getPostsByUsername(String username) {

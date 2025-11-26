@@ -16,7 +16,7 @@ public interface PostRepository extends JpaRepository<Post,Integer> {
     List<Post> getPostsByCategoryName(String categoryName);
 
     //order posts by publish date starting from newest to oldest
-    List<Post> findPostsByPublishDateOrderByPublishDateDesc(LocalDateTime publishDate);
+    List<Post> findAllByOrderByPublishDateDesc();
 
     //Nested Query for finding posts by category name
     @Query("SELECT p FROM Post p WHERE p.userId = (SELECT u.id FROM User u WHERE u.username = ?1)")
